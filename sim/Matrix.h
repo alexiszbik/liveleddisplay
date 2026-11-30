@@ -2,6 +2,7 @@
 #define SIM_MATRIX_H
 
 #include "ArduinoShim.h"
+#include "GlcdFont.h"
 
 #ifndef _swap_int16_t
 #define _swap_int16_t(a, b)                                                    \
@@ -13,7 +14,7 @@
 #endif
 
 // Host replacement of the LED panel driver : draws into a RGB565 frame buffer.
-// Text is not rendered yet : each character is drawn as a plain block of the same size.
+// Text is drawn like Adafruit GFX does with its classic font, transparent background.
 class RGBmatrixPanel {
 public:
     static const int width = 64;
@@ -204,6 +205,7 @@ public:
     }
 
     void setTextWrap(bool wrap) {
+        textWrap = wrap;
     }
 
     void getTextBounds(const String& text, int16_t x, int16_t y, int16_t* x1, int16_t* y1, uint16_t* w, uint16_t* h) {
@@ -214,10 +216,15 @@ public:
     }
 
     void print(char character) {
-        if (character != ' ') {
-            fillRect(cursorX, cursorY, (charWidth - 1) * textSize, (charHeight - 1) * textSize, textColor);
+        if (character == '\n') {
+            newLine();
+        } else if (character != '\r') {
+            if (textWrap && (cursorX + charWidth * textSize) > width) {
+                newLine();
+            }
+            drawChar(cursorX, cursorY, (unsigned char)character);
+            cursorX += charWidth * textSize;
         }
-        cursorX += charWidth * textSize;
     }
 
     void print(const char* text) {
@@ -233,14 +240,40 @@ public:
     uint16_t buffer[width][height];
 
 private:
+    void newLine() {
+        cursorX = 0;
+        cursorY += charHeight * textSize;
+    }
+
+    void drawChar(int16_t x, int16_t y, unsigned char character) {
+        unsigned int index = character;
+        if (index >= 176) {
+            index++;  //classic charset of Adafruit GFX skips a character
+        }
+        if ((index + 1) * glyphWidth > sizeof(glcdFont)) {
+            return;
+        }
+
+        for (int i = 0; i < glyphWidth; i++) {
+            uint8_t column = glcdFont[index * glyphWidth + i];
+            for (int j = 0; j < charHeight; j++, column >>= 1) {
+                if (column & 1) {
+                    fillRect(x + i * textSize, y + j * textSize, textSize, textSize, textColor);
+                }
+            }
+        }
+    }
+
     // Cell of a character of the default font, spacing included
     static const int charWidth = 6;
     static const int charHeight = 8;
+    static const int glyphWidth = 5;
 
     int16_t cursorX = 0;
     int16_t cursorY = 0;
     uint16_t textColor = 0xFFFF;
     uint8_t textSize = 1;
+    bool textWrap = false;  //the firmware turns wrapping off in setup()
 };
 
 static RGBmatrixPanel matrix;
