@@ -43,6 +43,14 @@ public:
     }
   }
 
+#ifndef ARDUINO
+  virtual void playDemo(byte step) override {  //next text every 8 steps
+    if (step % 8 == 0) {
+      midiNote(step / 8);
+    }
+  }
+#endif
+
   virtual void updateOffsets() override {
     MessageScene::updateOffsets();
     if (autoChange) {

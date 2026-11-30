@@ -12,6 +12,11 @@ public:
     return 0.75f;
   }
 
+#ifndef ARDUINO
+  virtual void playDemo(byte step) override {  //triggers itself
+  }
+#endif
+
   virtual void tick(bool state) override {
     if (state)  {
       vuStates[autoTriggerIdx].reset();

@@ -14,6 +14,11 @@ public:
   virtual void midiNote(byte noteValue){};
   virtual void midiSync(){};
 
+#ifndef ARDUINO
+  // Host simulators only : plays the MIDI notes the scene receives on stage, one step per clock tick
+  virtual void playDemo(byte step){};
+#endif
+
   void prepareFrame() {
     initFrame();
     needRefresh = true;

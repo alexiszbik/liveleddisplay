@@ -119,6 +119,13 @@ public:
         }
     }
 
+#ifndef ARDUINO
+    virtual void playDemo(byte step) override {
+        byte maxNote = mirrored ? noteCount/2 : noteCount;
+        midiNote(note + step % maxNote);
+    }
+#endif
+
     virtual float getRiseAmount() {
         return mode == horizontal ? 16 : 8;
     }

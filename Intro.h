@@ -45,6 +45,24 @@ public:
         needRefresh = true;
     }
     
+#ifndef ARDUINO
+    // Line, squares, filling bars, then clear
+    virtual void playDemo(byte step) override {
+        byte s = step % 40;
+        if (s < 4) {
+            midiNote(36);
+        } else if (s < 19) {
+            midiNote(37 + s - 4);
+        } else if (s < 20) {
+            midiNote(52);
+        } else if (s < 36) {
+            midiNote(68 + s - 20);
+        } else {
+            midiNote(84);
+        }
+    }
+#endif
+
     void drawSquare(int index, color_t color) {
         byte sqrSize = 8;
         byte perW = (displayW/sqrSize);

@@ -2,14 +2,14 @@
 #ifndef COLOR_H
 #define COLOR_H
 
+#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__) //for Arduino Uno
+
 #define CLK  8  
 #define OE   9
 #define LAT 10
 #define A   A0
 #define B   A2
 #define C   A1
-
-#if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__) //for Arduino Uno
 
 #include <RGBmatrixPanel.h>
 RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
@@ -26,8 +26,8 @@ uint8_t oePin      = 9;
 static Adafruit_Protomatter matrix(
   64, 4, 1, rgbPins, 3, addrPins, clockPin, latchPin, oePin, true);
 
-#else //for Testing Local
-#include "../Source/Matrix.h"
+#else //for host simulators (JUCE test app, WebAssembly)
+#include "sim/Matrix.h"
 
 #endif
 
