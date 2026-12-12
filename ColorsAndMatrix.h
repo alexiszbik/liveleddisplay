@@ -57,5 +57,9 @@ static inline void clearScreen() {
   matrix.fillScreen(clearColor());
 }
 
+static inline void fillWhiteScreen() {
+  matrix.fillScreen(COLOR(7, 7, 7));
+}
+
 
 #endif //COLOR_H

@@ -5,6 +5,7 @@
 #include <MIDI.h>
 
 #include "ColorsAndMatrix.h"
+#include "RunMode.h"
 
 #include "Palette.h"
 #include "Sticks.h"
@@ -157,14 +158,10 @@ void handleProgramChange(byte channel, byte program) {
         scene = new Gfx(new Palette(COLOR(7, 4, 0)), GfxEnum::gfx_smiley, Gfx::EGfxMode::gfxMode_normal, Gfx::EYmove::noMove, false, true);
         break;
 
-
-
-
       //Expect the Unexpected, + drums
       case 10:
         scene = new RandomYMNK(new RainbowPalette());
         break;
-
 
       //Pers intro
       case 15:
@@ -378,10 +375,6 @@ void handleProgramChange(byte channel, byte program) {
         scene = new FlashingSign(new Palette(COLOR(0, 7, 0)), FlashingSign::ilEstVilaine, 1, true);
         break;
 
-
-
-
-
       default:
         scene = new SquareDrops(new RainbowPalette(), SquareDrops::randomOnce);
         break;
@@ -393,8 +386,9 @@ void handleProgramChange(byte channel, byte program) {
 }
 
 bool cvInState = false;
-bool debug = true;
-long debugTimer = 0;
+long syntheticClockTimer = 0;
+long stressTestTimer = 0;
+byte stressTestIndex = 0;
 
 void loop() {
 
@@ -402,21 +396,38 @@ void loop() {
     MIDI.read();
   }
 
+  if (kRunMode == RunMode::DebugScreen) {
+    fillWhiteScreen();
+    matrix.show();
+    cvInState = digitalRead(CVCLOCK);
+    return;
+  }
+
   bool newCvInState = digitalRead(CVCLOCK);
 
   bool tick = newCvInState && !cvInState;
 
-  if (debug) {
-    long newTimer = millis();
-    if ((newTimer - debugTimer) > 120) {
+  if (runModeUsesSyntheticClock(kRunMode)) {
+    unsigned long now = millis();
+    if ((now - syntheticClockTimer) > kDebugTickIntervalMs) {
       tick = true;
-      debugTimer = newTimer;
+      syntheticClockTimer = now;
+    }
+  }
+
+  if (kRunMode == RunMode::StressTest) {
+    unsigned long now = millis();
+    if ((now - stressTestTimer) > kStressTestProgramIntervalMs) {
+      byte program = pgm_read_byte(&kStressTestPrograms[stressTestIndex]);
+      handleProgramChange(0, program);
+      stressTestIndex = (stressTestIndex + 1) % kStressTestProgramCount;
+      stressTestTimer = now;
     }
   }
 
   scene->tick(tick);
 
-  if (isPlaying || debug) {
+  if (isPlaying || runModeAlwaysShowFrame(kRunMode)) {
     scene->showFrame();
     matrix.show();
   }
