@@ -26,6 +26,8 @@ src/
   scene/                # visuals + MessageScene base + SceneLoader
 ```
 
+Scene memory (stress test / heap): [docs/SceneArena.md](docs/SceneArena.md).
+
 PlatformIO builds `main.cpp` directly (no `.ino`).
 
 Libraries are pulled from the PlatformIO registry via `platformio.ini` (notably **Adafruit Protomatter** for the LED matrix).

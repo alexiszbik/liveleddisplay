@@ -5,7 +5,7 @@
 #include "SceneArena.h"
 #include "RunMode.h"
 #include "Palette.h"
-#include "scene/SceneLoader.h"
+#include "SceneLoader.h"
 #include "scene/SquareDrops.h"
 
 #define CVCLOCK A5
