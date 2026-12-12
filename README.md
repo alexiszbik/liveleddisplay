@@ -1,6 +1,35 @@
 # liveleddisplay
 LED Matrix animated for my live setup
 
+## Build with PlatformIO (VS Code)
+
+1. Install the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension in VS Code (or Cursor).
+2. Open this folder as the project root.
+3. Use the PlatformIO sidebar: **Build** (`pio run`), **Upload** (`pio run -t upload`), **Serial Monitor** (9600 baud).
+
+CLI (uses the PlatformIO Core in `~/.platformio/penv` if installed with the extension):
+
+```bash
+pio run -e zero
+pio run -e zero -t upload
+pio device monitor -b 9600
+```
+
+Board: **Arduino Zero** (SAMD21), programming/debug port (EDBG). All PlatformIO settings live in `platformio.ini`.
+
+### Source layout
+
+```
+src/
+  main.cpp              # entry point (setup / loop), MIDI
+  Scene.h, Palette.h, … # shared core (display, timing, palettes)
+  program/              # visuals + MessageScene base + ProgramLoader
+```
+
+PlatformIO builds `main.cpp` directly (no `.ino`).
+
+Libraries are pulled from the PlatformIO registry via `platformio.ini` (notably **Adafruit Protomatter** for the LED matrix).
+
 # Program Change Descriptions
 
 Below is a table describing the different program numbers and their corresponding scenes.

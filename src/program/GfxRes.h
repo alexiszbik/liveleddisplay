@@ -35,7 +35,7 @@ const bool hearth[16][16] = {
     {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}
 };*/
 
-static int PROGMEM hearth[16] = {
+static const int PROGMEM hearth[16] = {
     0,
     0,
     7224,
@@ -54,7 +54,7 @@ static int PROGMEM hearth[16] = {
     0,
 };
 
-static int PROGMEM star[16] = {
+static const int PROGMEM star[16] = {
     0,
     384,
     576,
@@ -73,7 +73,7 @@ static int PROGMEM star[16] = {
     0,
 };
 
-static int PROGMEM smiley[16] = {
+static const int PROGMEM smiley[16] = {
     0b0000000000000000,
     0b0000001111000000,
     0b0000110000110000,
@@ -92,7 +92,7 @@ static int PROGMEM smiley[16] = {
     0b0000000000000000,
 };
 
-static int PROGMEM tear[16] = {
+static const int PROGMEM tear[16] = {
     0b0000000000000000,
     0b0000000100000000,
     0b0000000100000000,
