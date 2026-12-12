@@ -4,7 +4,6 @@
 
 #include "Scene.h"
 
-
 class BigYMNK : public AutoRefreshedScene {
   
 public:
@@ -19,7 +18,6 @@ public:
   virtual void updateOffsets() override {
       colorIndex = (colorIndex + 1) % palette->size;
   }
-
 
   void writeLetter(int index) {
     switch (index) {
@@ -66,7 +64,6 @@ public:
         }
     }
   }
-
 
 private:
   Palette* palette;

@@ -14,13 +14,13 @@ enum class RunMode : byte {
 constexpr RunMode kRunMode = RunMode::StressTest;
 
 constexpr unsigned long kDebugTickIntervalMs = 120;
-constexpr unsigned long kStressTestProgramIntervalMs = 2000;
+constexpr unsigned long kStressTestSceneIntervalMs = 2000;
 
-// MIDI program change range (0..127); stress test wraps 127 → 0.
-constexpr byte kMidiProgramMax = 127;
+// Scene numbers from MIDI Program Change (0..127); stress test wraps 127 → 0.
+constexpr byte kMidiSceneNumberMax = 127;
 
-inline byte advanceStressTestProgram(byte program) {
-  return (byte)((program + 1) % (kMidiProgramMax + 1));
+inline byte advanceStressTestSceneNumber(byte sceneNumber) {
+  return (byte)((sceneNumber + 1) % (kMidiSceneNumberMax + 1));
 }
 
 inline bool runModeUsesSyntheticClock(RunMode mode) {

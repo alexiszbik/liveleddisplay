@@ -1,4 +1,4 @@
-#include "ProgramLoader.h"
+#include "SceneLoader.h"
 
 #include "ColorsAndMatrix.h"
 #include "Palette.h"
@@ -40,8 +40,73 @@ Palette* redPalette(byte size = 8) {
 
 }  // namespace
 
-Scene* loadSceneForProgram(byte program) {
-  switch (program) {
+bool isMappedScene(byte sceneNumber) {
+  switch (sceneNumber) {
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+    case 32:
+    case 35:
+    case 36:
+    case 40:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 59:
+    case 64:
+    case 65:
+    case 67:
+    case 68:
+    case 70:
+    case 71:
+    case 80:
+    case 81:
+    case 82:
+    case 83:
+    case 84:
+    case 85:
+    case 86:
+    case 87:
+    case 88:
+    case 89:
+    case 90:
+      return true;
+    default:
+      return false;
+  }
+}
+
+Scene* loadScene(byte sceneNumber) {
+  switch (sceneNumber) {
 
     case 2:
       return new BigVu(new VuPalette(), 60, 4, BigVu::vertical);

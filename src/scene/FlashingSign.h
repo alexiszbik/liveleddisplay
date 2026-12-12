@@ -69,41 +69,41 @@ public:
     matrix.setTextWrap(false);
     matrix.setTextColor(palette->colors[colorIndex]);
 
-    String toDraw;
+    const char* toDraw = "v1.2.1";
 
     switch (textCollection) {
       case friendship:
         {
           switch (textIndex) {
-            case 0: toDraw = F("FRIENDSHIP"); break;
-            case 1: toDraw = F("&"); break;
-            default: toDraw = F("BRAVERY"); break;
+            case 0: toDraw = "FRIENDSHIP"; break;
+            case 1: toDraw = "&"; break;
+            default: toDraw = "BRAVERY"; break;
           }
         }
         break;
-      case brighter: toDraw = F("BRIGHTER"); break;
-      case deadChic: toDraw = F("Dead Chic"); break;
+      case brighter: toDraw = "BRIGHTER"; break;
+      case deadChic: toDraw = "Dead Chic"; break;
       case vss:
         {
           switch (textIndex) {
-            case 0: toDraw = F("VIPERES"); break;
-            case 1: toDraw = F("SUCREES"); break;
-            default: toDraw = F("SALEES"); break;
+            case 0: toDraw = "VIPERES"; break;
+            case 1: toDraw = "SUCREES"; break;
+            default: toDraw = "SALEES"; break;
           }
         }
         break;
-      case elvett: toDraw = F("ELVETT"); break;
-      case sonia: toDraw = F("SON'IA 360"); break;
+      case elvett: toDraw = "ELVETT"; break;
+      case sonia: toDraw = "SON'IA 360"; break;
       case ilEstVilaine:
         {
           switch (textIndex) {
-            case 0: toDraw = F("Il"); break;
-            case 1: toDraw = F("Est"); break;
-            default: toDraw = F("Vilaine"); break;
+            case 0: toDraw = "Il"; break;
+            case 1: toDraw = "Est"; break;
+            default: toDraw = "Vilaine"; break;
           }
         }
         break;
-      default: toDraw = F("v1.2.1"); break;
+      default: toDraw = "v1.2.1"; break;
     }
 
     drawCentreString(toDraw, 0, 0);

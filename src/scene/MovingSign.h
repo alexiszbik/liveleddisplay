@@ -3,6 +3,7 @@
 #define MOVING_SIGN_H
 
 #include "MessageScene.h"
+#include <string.h>
 
 class MovingSign : public SyncScene {
 public:
@@ -28,15 +29,14 @@ public:
     colorCount = palette->size;
 
     switch (textCollection) {
-      case fantasy: toDraw = F("FANTASY!"); break;
-      case delaurentis: toDraw = F("DeLaurentis "); break;
-      case ymnk: toDraw = F("YMNK"); break;
-      case douran: toDraw = F("Douran "); break;
-      case bv3: toDraw = F("Bran Van 3000 Elektrio "); break;
-      case nouvelleVague: toDraw = F("Nouvelle Vague "); break;
-      case prettyInside: toDraw = F("Pretty Inside "); break;
-      //case fantasy : toDraw = F("そばにきてくらい"); break;
-      default: toDraw = F("v1.2.0"); break;
+      case fantasy: toDraw = "FANTASY!"; break;
+      case delaurentis: toDraw = "DeLaurentis "; break;
+      case ymnk: toDraw = "YMNK"; break;
+      case douran: toDraw = "Douran "; break;
+      case bv3: toDraw = "Bran Van 3000 Elektrio "; break;
+      case nouvelleVague: toDraw = "Nouvelle Vague "; break;
+      case prettyInside: toDraw = "Pretty Inside "; break;
+      default: toDraw = "v1.2.0"; break;
     }
 
     setSynced(midiSync);
@@ -49,6 +49,10 @@ public:
     matrix.getTextBounds(toDraw, 0, 0, &x1, &y1, &w, &h);
 
     textWidth = w;
+  }
+
+  virtual ~MovingSign() {
+    delete palette;
   }
 
   virtual void midiSync() override {
@@ -71,10 +75,10 @@ public:
   }
 
   void drawText(int offset) {
-    byte len = toDraw.length();
+    byte len = strlen(toDraw);
     const byte letterSize = bigLetters ? 12 : 6;
     for (byte c = 0; c < len; c++) {
-      char letter = toDraw.charAt(c);
+      char letter = toDraw[c];
       matrix.setTextColor(palette->colors[c % colorCount]);
       int y = bigLetters ? 1 : 5;
       if (yMove) {
@@ -102,7 +106,7 @@ public:
   }
 
 protected:
-  String toDraw;
+  const char* toDraw = "";
   TextCollection textCollection;
   byte colorCount;
   byte colorIndex = 0;

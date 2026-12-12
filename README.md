@@ -23,7 +23,7 @@ Board: **Arduino Zero** (SAMD21), programming/debug port (EDBG). All PlatformIO 
 src/
   main.cpp              # entry point (setup / loop), MIDI
   Scene.h, Palette.h, … # shared core (display, timing, palettes)
-  program/              # visuals + MessageScene base + ProgramLoader
+  scene/                # visuals + MessageScene base + SceneLoader
 ```
 
 PlatformIO builds `main.cpp` directly (no `.ino`).
