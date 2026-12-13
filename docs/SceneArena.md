@@ -75,4 +75,8 @@ The “delete before new” fix reduced the **peak** (two scenes at once), but s
 
 - [`src/SceneArena.h`](../src/SceneArena.h)
 - [`src/SceneArena.cpp`](../src/SceneArena.cpp)
-- Used from [`src/main.cpp`](../src/main.cpp) in `setup`, `ensureSceneDisplayed`, and `applySceneChange`.
+- Used from [`src/main.cpp`](../src/main.cpp) in `setup` and `applySceneChange`.
+
+## Scene loading (every MIDI number)
+
+[`loadScene`](../src/SceneLoader.cpp) always returns a scene: unknown numbers use `createDefaultScene()` (`SquareDrops` + rainbow palette) in the `default` case. Stress test steps through 0–127 and reloads on every step, including those default slots (often the same visual, but a full swap each time).

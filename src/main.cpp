@@ -21,14 +21,10 @@ MIDI_CREATE_DEFAULT_INSTANCE();
 
 void handleNoteOn(byte channel, byte note, byte velocity);
 void handleProgramChange(byte channel, byte program);
-void applySceneChange(byte sceneNumber, bool forceReload, bool useDefaultIfUnknown = true);
+void applySceneChange(byte sceneNumber);
 void handleStart();
 void handleStop();
 void handleClock();
-
-static Scene* createDefaultScene() {
-  return new SquareDrops(new RainbowPalette(), SquareDrops::randomOnce);
-}
 
 static void commitScene(byte sceneNumber) {
   scene->prepareFrame();
@@ -110,12 +106,8 @@ void handleClock() {
   midiTick = (midiTick + 1) % 96;
 }
 
-void applySceneChange(byte sceneNumber, bool forceReload, bool useDefaultIfUnknown) {
-  if (!forceReload && sceneNumber == currentSceneNumber) {
-    return;
-  }
-
-  if (!isMappedScene(sceneNumber) && !useDefaultIfUnknown) {
+void applySceneChange(byte sceneNumber) {
+  if (sceneNumber == currentSceneNumber) {
     return;
   }
 
@@ -124,13 +116,9 @@ void applySceneChange(byte sceneNumber, bool forceReload, bool useDefaultIfUnkno
 
   {
     SceneArena::Guard arena;
-    if (isMappedScene(sceneNumber)) {
-      scene = loadScene(sceneNumber);
-    }
-    if (scene == NULL && useDefaultIfUnknown) {
-      scene = createDefaultScene();
-    }
+    scene = loadScene(sceneNumber);
   }
+
   if (scene == NULL) {
     return;
   }
@@ -138,9 +126,8 @@ void applySceneChange(byte sceneNumber, bool forceReload, bool useDefaultIfUnkno
   commitScene(sceneNumber);
 }
 
-// MIDI Program Change callback (wire name kept for MIDI_Library).
 void handleProgramChange(byte channel, byte program) {
-  applySceneChange(program, false);
+  applySceneChange(program);
 }
 
 bool cvInState = false;
@@ -174,7 +161,7 @@ void loop() {
   if (kRunMode == RunMode::StressTest) {
     unsigned long now = millis();
     if ((now - stressTestTimer) > kStressTestSceneIntervalMs) {
-      applySceneChange(stressTestSceneNumber, true, false);
+      applySceneChange(stressTestSceneNumber);
       stressTestSceneNumber = advanceStressTestSceneNumber(stressTestSceneNumber);
       stressTestTimer = now;
     }

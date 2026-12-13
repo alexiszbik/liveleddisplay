@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include "Scene.h"
 
-bool isMappedScene(byte sceneNumber);
+Scene* createDefaultScene();
 Scene* loadScene(byte sceneNumber);
 
 #endif
