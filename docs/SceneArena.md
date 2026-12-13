@@ -36,10 +36,13 @@ sequenceDiagram
 In `main.cpp`, for example:
 
 ```cpp
+Scene* next;
 {
   SceneArena::Guard arena;   // begin() on construct, end() on scope exit
-  scene = loadScene(...);    // all news inside go to the arena
+  next = loadScene(...);     // all news inside go to the arena
 }
+delete scene;
+scene = next;
 ```
 
 `SceneArena.cpp` overrides global **`operator new` / `delete`**:
