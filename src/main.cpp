@@ -6,6 +6,7 @@
 #include "RunMode.h"
 #include "Palette.h"
 #include "SceneLoader.h"
+#include "scene/SquareDrops.h"
 
 #define CVCLOCK A5
 #define DISPLAY_SWITCH A4
@@ -18,6 +19,13 @@ byte midiTick = 0;
 
 MIDI_CREATE_DEFAULT_INSTANCE();
 
+void handleNoteOn(byte channel, byte note, byte velocity);
+void handleProgramChange(byte channel, byte program);
+void applySceneChange(byte sceneNumber);
+void handleStart();
+void handleStop();
+void handleClock();
+
 static void commitScene(byte sceneNumber) {
   scene->prepareFrame();
   currentSceneNumber = sceneNumber;
@@ -25,48 +33,17 @@ static void commitScene(byte sceneNumber) {
   matrixShow();
 }
 
-void applySceneChange(byte sceneNumber) {
-  if (sceneNumber == currentSceneNumber) {
+static void ensureSceneDisplayed() {
+  if (scene != NULL) {
     return;
   }
-
-  Scene* next = NULL;
   {
     SceneArena::Guard arena;
-    next = loadScene(sceneNumber);
+    scene = createDefaultScene();
   }
-
-  delete scene;
-  scene = next;
-  commitScene(sceneNumber);
-}
-
-void handleStart() {
-  isPlaying = true;
-  midiTick = 0;
-}
-
-void handleStop() {
-  clearScreen();
-  isPlaying = false;
-  matrixShow();
-}
-
-void handleNoteOn(byte channel, byte note, byte velocity) {
-  if (velocity > 0) {
-    scene->midiNote(note);
+  if (scene != NULL) {
+    commitScene(currentSceneNumber);
   }
-}
-
-void handleClock() {
-  if (midiTick % 6 == 0) {
-    scene->midiSync();
-  }
-  midiTick = (midiTick + 1) % 96;
-}
-
-void handleProgramChange(byte channel, byte program) {
-  applySceneChange(program);
 }
 
 void setup() {
@@ -97,7 +74,60 @@ void setup() {
     SceneArena::Guard arena;
     scene = createDefaultScene();
   }
-  commitScene(0);
+  if (scene != NULL) {
+    commitScene(0);
+  }
+}
+
+void handleStart() {
+  isPlaying = true;
+  midiTick = 0;
+}
+
+void handleStop() {
+  clearScreen();
+  isPlaying = false;
+  matrixShow();
+}
+
+void handleNoteOn(byte channel, byte note, byte velocity) {
+  if (velocity > 0 && scene != NULL) {
+    scene->midiNote(note);
+  }
+}
+
+void handleClock() {
+  if (scene == NULL) {
+    return;
+  }
+  if (midiTick % 6 == 0) {
+    scene->midiSync();
+  }
+  midiTick = (midiTick + 1) % 96;
+}
+
+void applySceneChange(byte sceneNumber) {
+  if (sceneNumber == currentSceneNumber) {
+    return;
+  }
+
+  delete scene;
+  scene = NULL;
+
+  {
+    SceneArena::Guard arena;
+    scene = loadScene(sceneNumber);
+  }
+
+  if (scene == NULL) {
+    return;
+  }
+
+  commitScene(sceneNumber);
+}
+
+void handleProgramChange(byte channel, byte program) {
+  applySceneChange(program);
 }
 
 bool cvInState = false;
@@ -135,6 +165,12 @@ void loop() {
       stressTestSceneNumber = advanceStressTestSceneNumber(stressTestSceneNumber);
       stressTestTimer = now;
     }
+  }
+
+  ensureSceneDisplayed();
+  if (scene == NULL) {
+    cvInState = newCvInState;
+    return;
   }
 
   scene->tick(tick);

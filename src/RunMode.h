@@ -3,12 +3,7 @@
 
 #include <Arduino.h>
 
-enum class RunMode : byte {
-  Normal = 0,
-  Debug,
-  DebugScreen,
-  StressTest
-};
+enum class RunMode : byte { Normal = 0, Debug, DebugScreen, StressTest };
 
 // Select runtime behavior here (replaces the former debug / debugScreen booleans).
 constexpr RunMode kRunMode = RunMode::StressTest;
@@ -20,15 +15,15 @@ constexpr unsigned long kStressTestSceneIntervalMs = 2000;
 constexpr byte kMidiSceneNumberMax = 127;
 
 inline byte advanceStressTestSceneNumber(byte sceneNumber) {
-  return (byte)((sceneNumber + 1) % (kMidiSceneNumberMax + 1));
+	return (byte)((sceneNumber + 1) % (kMidiSceneNumberMax + 1));
 }
 
 inline bool runModeUsesSyntheticClock(RunMode mode) {
-  return mode == RunMode::Debug || mode == RunMode::StressTest;
+	return mode == RunMode::Debug || mode == RunMode::StressTest;
 }
 
 inline bool runModeAlwaysShowFrame(RunMode mode) {
-  return runModeUsesSyntheticClock(mode);
+	return runModeUsesSyntheticClock(mode);
 }
 
 #endif

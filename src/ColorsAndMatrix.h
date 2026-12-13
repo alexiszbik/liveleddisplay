@@ -15,7 +15,7 @@
 extern RGBmatrixPanel matrix;
 
 static inline void matrixShow() {
-  matrix.swapBuffers(false);
+	matrix.swapBuffers(false);
 }
 
 #elif defined(ARDUINO_SAMD_ZERO)
@@ -24,15 +24,15 @@ static inline void matrixShow() {
 extern Adafruit_Protomatter matrix;
 
 static inline void matrixShow() {
-  matrix.show();
+	matrix.show();
 }
 
-#else  // for testing local
+#else // for testing local
 
 #include "../Source/Matrix.h"
 
 static inline void matrixShow() {
-  matrix.show();
+	matrix.show();
 }
 
 #endif
@@ -53,15 +53,15 @@ static inline void matrixShow() {
 typedef uint16_t color_t;
 
 static inline color_t clearColor() {
-  return 0;
+	return 0;
 }
 
 static inline void clearScreen() {
-  matrix.fillScreen(clearColor());
+	matrix.fillScreen(clearColor());
 }
 
 static inline void fillWhiteScreen() {
-  matrix.fillScreen(COLOR(7, 7, 7));
+	matrix.fillScreen(COLOR(7, 7, 7));
 }
 
-#endif  // COLOR_H
+#endif // COLOR_H

@@ -12,15 +12,19 @@ constexpr size_t kSize = 2048;
 void reset();
 void begin();
 void end();
-void* alloc(size_t size);
-bool contains(const void* ptr);
+void *alloc(size_t size);
+bool contains(const void *ptr);
 bool isActive();
 
 struct Guard {
-  Guard() { begin(); }
-  ~Guard() { end(); }
+	Guard() {
+		begin();
+	}
+	~Guard() {
+		end();
+	}
 };
 
-}  // namespace SceneArena
+} // namespace SceneArena
 
 #endif

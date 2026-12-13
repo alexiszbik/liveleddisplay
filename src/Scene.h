@@ -2,109 +2,103 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include "Ticker.h"
 #include "ColorsAndMatrix.h"
+#include "Ticker.h"
 
 class Scene {
 public:
+	virtual ~Scene() {}
+	virtual void tick(bool state){};
+	virtual void midiNote(byte noteValue){};
+	virtual void midiSync(){};
 
-  virtual ~Scene() {
-  }
-  virtual void tick(bool state){};
-  virtual void midiNote(byte noteValue){};
-  virtual void midiSync(){};
+	void prepareFrame() {
+		initFrame();
+		needRefresh = true;
+	}
 
-  void prepareFrame() {
-    initFrame();
-    needRefresh = true;
-  }
+	virtual void showFrame() {
 
-  virtual void showFrame() {
-
-    if (needRefresh) {
-      draw();
-      needRefresh = false;
-    }
-  }
+		if (needRefresh) {
+			draw();
+			needRefresh = false;
+		}
+	}
 
 protected:
-  void initCursor() {
-    matrix.setCursor(0, 0);
-  }
+	void initCursor() {
+		matrix.setCursor(0, 0);
+	}
 
-  void initFrame() {
-    clearScreen();
-    initCursor();
-  }
+	void initFrame() {
+		clearScreen();
+		initCursor();
+	}
 
-  int getRandom() {
-    return random(1000);
-  }
+	int getRandom() {
+		return random(1000);
+	}
 
-  void setNeedsRefresh() {
-    needRefresh = true;
-  }
+	void setNeedsRefresh() {
+		needRefresh = true;
+	}
 
-  virtual void draw() = 0;
-
+	virtual void draw() = 0;
 
 protected:
-  bool needRefresh = true;
+	bool needRefresh = true;
 };
 
 class AutoRefreshedScene : public Scene {
 public:
-  virtual void tick(bool state) override {
-    if (state) {
-      needRefresh = true;
-      updateOffsets();
-    }
-  }
+	virtual void tick(bool state) override {
+		if (state) {
+			needRefresh = true;
+			updateOffsets();
+		}
+	}
 
-  virtual void updateOffsets(){};
+	virtual void updateOffsets(){};
 };
 
 class TickerScene : public Scene {
 public:
+	virtual void showFrame() {
+		Scene::showFrame();
 
-  virtual void showFrame() {
-    Scene::showFrame();
-
-    if (ticker.checkTime()) {
-      needRefresh = true;
-    }
-  }
+		if (ticker.checkTime()) {
+			needRefresh = true;
+		}
+	}
 
 protected:
-  Ticker ticker = Ticker(20);
+	Ticker ticker = Ticker(20);
 };
 
 class SyncScene : public Scene {
 public:
+	virtual void midiSync() {
+		if (synced) {
+			needRefresh = true;
+		}
+	}
 
-  virtual void midiSync() {
-    if (synced) {
-      needRefresh = true;
-    }
-  }
-
-  void setSynced(bool state) {
-    this->synced = state;
-  }
+	void setSynced(bool state) {
+		this->synced = state;
+	}
 
 protected:
-  bool synced = true;
+	bool synced = true;
 };
 
 struct VuState {
-  bool vuUp = false;
-  float vuSize = 0;
+	bool vuUp = false;
+	float vuSize = 0;
 
-  void reset() {
-    vuUp = true;
-    vuSize = 0;
-  }
+	void reset() {
+		vuUp = true;
+		vuSize = 0;
+	}
 };
 
-
-#endif  //SCENE_H
+#endif // SCENE_H

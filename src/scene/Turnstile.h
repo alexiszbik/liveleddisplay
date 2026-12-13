@@ -7,49 +7,44 @@
 #include "Scene.h"
 
 class Turnstile : public AutoRefreshedScene {
-  
+
 public:
-  Turnstile() {
-  }
+	Turnstile() {}
 
-  virtual ~Turnstile() {
-  }
-  
+	virtual ~Turnstile() {}
+
 public:
-  virtual void updateOffsets() override {
-      offset = (offset + 2) % ((displayH + 1) + (64 + 1));
-  }
+	virtual void updateOffsets() override {
+		offset = (offset + 2) % ((displayH + 1) + (64 + 1));
+	}
 
-  void makeLine(int off, color_t color) {
-    
-    off = off % ((displayH + 1) + (64 + 1));
-    
-    const byte width = displayW/2;
+	void makeLine(int off, color_t color) {
 
-    if (off < ((displayH + 1) + (32 + 1))) {
-        const byte yOffset = fmin(off, (displayH + 1));
-        int xOffset = fmax(0, off - (displayH + 1));
-        matrix.drawLine(xOffset, displayH - yOffset, width*2 - xOffset, -1 + yOffset,  color);
-      
-    } else {
-        int xOffset = off - ((displayH + 1) + (32 + 1));
-        matrix.drawLine( width + xOffset, 0, width - xOffset, displayH, color);
-    }
-  }
+		off = off % ((displayH + 1) + (64 + 1));
 
-  virtual void draw() override {
-    
-    for (byte i = 0; i < 2; i++) {
-      makeLine(offset + CLEAR_OFFSET + i, clearColor());
-      makeLine(offset + i, COLOR(0,0,7));
-    }
-  }
+		const byte width = displayW / 2;
 
+		if (off < ((displayH + 1) + (32 + 1))) {
+			const byte yOffset = fmin(off, (displayH + 1));
+			int xOffset = fmax(0, off - (displayH + 1));
+			matrix.drawLine(xOffset, displayH - yOffset, width * 2 - xOffset, -1 + yOffset, color);
+
+		} else {
+			int xOffset = off - ((displayH + 1) + (32 + 1));
+			matrix.drawLine(width + xOffset, 0, width - xOffset, displayH, color);
+		}
+	}
+
+	virtual void draw() override {
+
+		for (byte i = 0; i < 2; i++) {
+			makeLine(offset + CLEAR_OFFSET + i, clearColor());
+			makeLine(offset + i, COLOR(0, 0, 7));
+		}
+	}
 
 private:
-
-  int offset = 0;
-
+	int offset = 0;
 };
 
-#endif //TURNSTILE_H
+#endif // TURNSTILE_H

@@ -2,8 +2,7 @@
 
 #if defined(__AVR_ATmega328P__) || defined(__AVR_ATmega168__)
 
-RGBmatrixPanel matrix(MATRIX_A, MATRIX_B, MATRIX_C, MATRIX_CLK, MATRIX_LAT, MATRIX_OE,
-                        false);
+RGBmatrixPanel matrix(MATRIX_A, MATRIX_B, MATRIX_C, MATRIX_CLK, MATRIX_LAT, MATRIX_OE, false);
 
 #elif defined(ARDUINO_SAMD_ZERO)
 

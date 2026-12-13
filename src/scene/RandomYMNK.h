@@ -11,69 +11,65 @@
 #define LETTER_COUNT 4
 
 class RandomYMNK : public AutoRefreshedScene {
-  
+
 public:
-  struct Point {
-    byte x = 0;
-    byte y = 0;
-  };
+	struct Point {
+		byte x = 0;
+		byte y = 0;
+	};
 
-  RandomYMNK(Palette* palette) : palette(palette)  {
-  }
+	RandomYMNK(Palette *palette) : palette(palette) {}
 
-  virtual ~RandomYMNK() {
-     delete palette;
-  }
-  
+	virtual ~RandomYMNK() {
+		delete palette;
+	}
+
 public:
+	bool verify(byte x, byte y, byte letterIndex) {
+		if (letterIndex == 0) {
+			return true;
+		}
 
-  bool verify(byte x, byte y, byte letterIndex) {
-    if (letterIndex == 0) {
-      return true;
-    }
+		for (byte i = 0; i < letterIndex; i++) {
+			if ((x == positions[i].x) && (y == positions[i].y)) {
+				return false;
+			}
+		}
 
-    for (byte i = 0; i < letterIndex; i++) {
-      if ((x == positions[i].x) && (y == positions[i].y)) {
-        return false;
-      }
-    }
+		return true;
+	}
 
-    return true;
-  }
+	virtual void draw() override {
 
-  virtual void draw() override {
+		matrix.setTextSize(1);
+		clearScreen();
 
-    matrix.setTextSize(1);
-    clearScreen();
-    
-    for (byte i = 0; i < LETTER_COUNT; i++) {
-      char letter = letters[i];
-      byte colorIndex = getRandom() % palette->size;
-      matrix.setTextColor(palette->colors[colorIndex]);
+		for (byte i = 0; i < LETTER_COUNT; i++) {
+			char letter = letters[i];
+			byte colorIndex = getRandom() % palette->size;
+			matrix.setTextColor(palette->colors[colorIndex]);
 
-      byte x, y; 
+			byte x, y;
 
-      do {
-        x = (getRandom() % TILE_X_MAX) * TILE_SIZE;
-        y = (getRandom() % TILE_Y_MAX) * TILE_SIZE;
-        
-        positions[i].x = x;
-        positions[i].y = y;
+			do {
+				x = (getRandom() % TILE_X_MAX) * TILE_SIZE;
+				y = (getRandom() % TILE_Y_MAX) * TILE_SIZE;
 
-      } while ( verify(x, y, i) == false); 
-      
-      matrix.setCursor(x, y);
-      matrix.print(letter);
-    }
-  }
+				positions[i].x = x;
+				positions[i].y = y;
 
+			} while (verify(x, y, i) == false);
+
+			matrix.setCursor(x, y);
+			matrix.print(letter);
+		}
+	}
 
 private:
-  Palette* palette;
-  const char letters[LETTER_COUNT] = {'Y', 'M', 'N', 'K'};
+	Palette *palette;
+	const char letters[LETTER_COUNT] = {'Y', 'M', 'N', 'K'};
 
-  Point positions[LETTER_COUNT];
-
+	Point positions[LETTER_COUNT];
 };
 
-#endif //RANDOM_YMNK_H
+#endif // RANDOM_YMNK_H

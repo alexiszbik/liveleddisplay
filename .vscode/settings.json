@@ -2,5 +2,25 @@
   "C_Cpp.default.configurationProvider": "platformio.platformio-ide",
   "files.associations": {
     "*.h": "cpp"
-  }
+  },
+  "editor.detectIndentation": false,
+  "editor.insertSpaces": false,
+  "editor.tabSize": 4,
+  "[cpp]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[c]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[json]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[jsonc]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "C_Cpp.clang_format_style": "file"
 }
