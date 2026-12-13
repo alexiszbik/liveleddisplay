@@ -6,7 +6,7 @@
 enum class RunMode : byte { Normal = 0, Debug, DebugScreen, StressTest };
 
 // Select runtime behavior here (replaces the former debug / debugScreen booleans).
-constexpr RunMode kRunMode = RunMode::StressTest;
+constexpr RunMode kRunMode = RunMode::Normal;
 
 constexpr unsigned long kDebugTickIntervalMs = 120;
 constexpr unsigned long kStressTestSceneIntervalMs = 2000;
